@@ -1,0 +1,16 @@
+services:
+
+  api:
+    build: .
+    container_name: ecommerce-api
+
+    restart: always
+
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      INSTANCE_NAME: ${INSTANCE_NAME}
+    env_file:
+      - .env
+
+    ports:
+      - "8000:8000"
