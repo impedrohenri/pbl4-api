@@ -1,4 +1,5 @@
 from fastapi import FastAPI, Depends, HTTPException
+from fastapi.middleware.cors import CORSMiddleware  
 from sqlalchemy.orm import Session
 
 from app.database import Base, engine, SessionLocal
@@ -10,6 +11,14 @@ Base.metadata.create_all(bind=engine)
 
 app = FastAPI(
     title="Fault Tolerant Ecommerce API"
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # URL do seu frontend Next.js
+    allow_credentials=False,
+    allow_methods=["*"],  # Permite todos os métodos (GET, POST, PUT, DELETE, etc.)
+    allow_headers=["*"],  # Permite todos os headers
 )
 
 
